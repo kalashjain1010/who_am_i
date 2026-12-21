@@ -128,7 +128,8 @@ Here's what a clue set looks like — try guessing before you scroll:
 
 ## 🛠️ Tech Stack
 
-- **React 18 + Vite 6** — fast, no framework overhead, no runtime dependencies beyond React
+- **React 19 + Vite 8** — fast, no framework overhead, no runtime dependencies beyond React
+- **oxlint + `node --test`** — lint and data-integrity tests (every round and Pick Me answer is checked) run in CI on every PR
 - **Design tokens in plain CSS** (`src/tokens.css`) — colour, type scale, spacing, radius, motion; Bricolage Grotesque for display, Atkinson Hyperlegible for text
 - **Canvas API** — confetti built from scratch (skipped under reduced motion)
 - **Wikipedia REST API** — live answer photo on every reveal (loading skeleton, falls back to initials if there's no image)
@@ -139,7 +140,7 @@ Here's what a clue set looks like — try guessing before you scroll:
 
 ## 🚀 Run Locally
 
-Requires Node.js 18+.
+Requires Node.js 20.19+.
 
 ```bash
 git clone https://github.com/kalashjain1010/who_am_i.git
@@ -151,6 +152,8 @@ npm run dev       # http://localhost:5173
 ```bash
 npm run build     # production build in dist/
 npm run preview   # serve the production build locally
+npm run lint      # oxlint
+npm test          # data-integrity tests for rounds and Pick Me episodes
 ```
 
 ### Project structure
