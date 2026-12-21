@@ -15,7 +15,7 @@ export default function PickMeHome({ episodes, onSelect, onBack }) {
               <div className="rc-mystery">❓</div>
               <div className="rc-tagline">Pick Me</div>
             </div>
-            <button className="rc-play" onClick={e => { e.stopPropagation(); onSelect(i) }}>
+            <button className="rc-play" aria-label={`Play ${ep.label}`} onClick={e => { e.stopPropagation(); onSelect(i) }}>
               ▶ Play
             </button>
           </div>

@@ -1,29 +1,11 @@
-import { useState, useEffect } from 'react'
-
-function useWikiPhoto(wikiName) {
-  const [url, setUrl] = useState(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    if (!wikiName) { setLoading(false); return }
-    setLoading(true); setUrl(null)
-    fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiName)}`)
-      .then(r => r.json())
-      .then(d => setUrl(d.thumbnail?.source || null))
-      .catch(() => setUrl(null))
-      .finally(() => setLoading(false))
-  }, [wikiName])
-
-  return { url, loading }
-}
-
-function initials(name) {
-  return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
-}
+import { useWikiPhoto, initials } from './useWikiPhoto.js'
+import { useHotkeys } from './useHotkeys.js'
 
 export default function Answer({ round, revealed, onNext, onHome, isLast }) {
-  const { url, loading } = useWikiPhoto(round.wikiName || round.answer)
+  const { url, loading, onImageError } = useWikiPhoto(round.wikiName || round.answer)
   const shown = round.clues.slice(0, revealed)
+
+  useHotkeys({ ArrowRight: onNext, Escape: onHome })
 
   return (
     <div className="answer-page">
@@ -36,14 +18,14 @@ export default function Answer({ round, revealed, onNext, onHome, isLast }) {
           </div>
         )}
         {!loading && url && (
-          <img src={url} alt={round.answer} onError={e => { e.target.style.display = 'none' }} />
+          <img src={url} alt={round.answer} onError={onImageError} />
         )}
         {!loading && !url && (
-          <div className="ans-photo-initials">{initials(round.answer)}</div>
+          <div className="ans-photo-initials" aria-hidden="true">{initials(round.answer)}</div>
         )}
       </div>
 
-      <div className="ans-word">{round.answer}</div>
+      <h1 className="ans-word">{round.answer}</h1>
 
       <div className="ans-recap">
         {shown.map((clue, i) => (

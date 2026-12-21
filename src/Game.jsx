@@ -1,4 +1,5 @@
 import { useRef, useEffect } from 'react'
+import { useHotkeys } from './useHotkeys.js'
 
 export default function Game({ round, revealed, gameMode, onNext, onReveal, onBack }) {
   const wrapRef = useRef(null)
@@ -11,6 +12,13 @@ export default function Game({ round, revealed, gameMode, onNext, onReveal, onBa
     }
   }, [revealed])
 
+  useHotkeys({
+    ArrowRight: () => { if (!allDone) onNext() },
+    r: onReveal,
+    R: onReveal,
+    Escape: onBack,
+  })
+
   return (
     <div className="game-page">
       <div className="game-header">
@@ -21,7 +29,7 @@ export default function Game({ round, revealed, gameMode, onNext, onReveal, onBa
         </div>
       </div>
 
-      <div className="clue-dots">
+      <div className="clue-dots" aria-hidden="true">
         {round.clues.map((_, i) => {
           let cls = 'cdot'
           if (i < revealed) cls += ' done'
@@ -31,7 +39,7 @@ export default function Game({ round, revealed, gameMode, onNext, onReveal, onBa
         <span className="clue-label">{revealed}/{round.clues.length}</span>
       </div>
 
-      <div className="clues-wrap" ref={wrapRef}>
+      <div className="clues-wrap" ref={wrapRef} aria-live="polite">
         {round.clues.slice(0, revealed).map((clue, i) => (
           <div key={i} className="clue-item">
             <div className="clue-n">C{i + 1}</div>
@@ -41,8 +49,8 @@ export default function Game({ round, revealed, gameMode, onNext, onReveal, onBa
       </div>
 
       <div className="game-btns">
-        <button className="btn-reveal" onClick={onReveal}>🎭 Reveal</button>
-        <button className="btn-next" onClick={onNext} disabled={allDone}>
+        <button className="btn-reveal" onClick={onReveal} aria-keyshortcuts="R">🎭 Reveal</button>
+        <button className="btn-next" onClick={onNext} disabled={allDone} aria-keyshortcuts="ArrowRight">
           {allDone ? 'All clues shown' : 'Next Clue ›'}
         </button>
       </div>

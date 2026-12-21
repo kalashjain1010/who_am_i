@@ -1,22 +1,10 @@
-import { useState, useEffect } from 'react'
-
-function useWikiPhoto(name) {
-  const [url, setUrl] = useState(null)
-  const [loading, setLoading] = useState(true)
-  useEffect(() => {
-    if (!name) { setLoading(false); return }
-    setLoading(true); setUrl(null)
-    fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(name)}`)
-      .then(r => r.json())
-      .then(d => setUrl(d.thumbnail?.source || null))
-      .catch(() => setUrl(null))
-      .finally(() => setLoading(false))
-  }, [name])
-  return { url, loading }
-}
+import { useWikiPhoto, initials } from './useWikiPhoto.js'
+import { useHotkeys } from './useHotkeys.js'
 
 export default function PhotoReveal({ round, onStart, onBack }) {
-  const { url, loading } = useWikiPhoto(round.wikiName || round.answer)
+  const { url, loading, onImageError } = useWikiPhoto(round.wikiName || round.answer)
+
+  useHotkeys({ ArrowRight: onStart, Escape: onBack })
 
   return (
     <div className="photo-reveal-page">
@@ -31,12 +19,10 @@ export default function PhotoReveal({ round, onStart, onBack }) {
           </div>
         )}
         {!loading && url && (
-          <img src={url} alt="who am i" onError={e => e.target.style.display = 'none'} />
+          <img src={url} alt={round.answer} onError={onImageError} />
         )}
         {!loading && !url && (
-          <div className="pr-initials">
-            {round.answer.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
-          </div>
+          <div className="pr-initials" aria-hidden="true">{initials(round.answer)}</div>
         )}
       </div>
 

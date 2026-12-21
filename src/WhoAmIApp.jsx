@@ -25,6 +25,7 @@ export default function WhoAmIApp({ onBack }) {
   const [gameMode, setGameMode] = useState('quiz')  // 'quiz' | 'audience'
 
   const flash = useCallback(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
     setFlashOp(0.5)
     setTimeout(() => setFlashOp(0), 120)
   }, [])

@@ -11,7 +11,8 @@ export default function Confetti({ active }) {
     const ctx = canvas.getContext('2d')
 
     // When deactivated, cancel animation and wipe the canvas immediately
-    if (!active) {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (!active || reduceMotion) {
       if (animIdRef.current) cancelAnimationFrame(animIdRef.current)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       return

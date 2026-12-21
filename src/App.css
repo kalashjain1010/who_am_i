@@ -166,6 +166,7 @@ html, body, #root {
 .pm-trap-msg { font-size: 1.15rem; font-weight: 700; max-width: 460px; line-height: 1.55; text-align: center; }
 .pm-trap-win { color: #10b981; }
 .pm-trap-lose { color: #ef4444; }
+.pm-trap-neutral { color: var(--gold); }
 .pm-trap-explain { font-size: .9rem; color: var(--muted); max-width: 420px; line-height: 1.6; text-align: center; }
 
 /* Reveal / next buttons in PM */
@@ -649,14 +650,24 @@ html, body, #root {
   .btn-next { font-size: .9rem; padding: .75rem 1.2rem; }
   .btn-reveal { font-size: .75rem; padding: .55rem .9rem; }
 
-  .answer-page { padding: 1.2rem 1rem 5rem; gap: 1rem; }
+  .answer-page { padding: 1.2rem 1rem 7rem; gap: 1rem; }
   .ans-photo-wrap { width: 120px; height: 120px; }
   .ans-word { font-size: 1.8rem; }
   .ans-label { font-size: .75rem; }
   .arc-clue { font-size: .78rem; }
   .arc-explain { font-size: .73rem; padding-left: 1.8rem; }
-  .ans-btns-inner { flex-direction: column; }
-  .btn-home, .btn-nxt { width: 100%; text-align: center; }
+  .ans-btns { padding: .8rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
+  .ans-btns-inner { width: 100%; flex-wrap: nowrap; gap: .6rem; }
+  .btn-home, .btn-nxt { flex: 1; padding-left: .8rem; padding-right: .8rem; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ── FLASH ── */

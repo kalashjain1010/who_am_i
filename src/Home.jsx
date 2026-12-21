@@ -14,7 +14,11 @@ function RoundCard({ r, idx, onSelect, isDone }) {
         <div className="rc-mystery">{isDone ? '✅' : '❓'}</div>
         <div className="rc-tagline">{isDone ? 'Played' : 'Who am I?'}</div>
       </div>
-      <button className="rc-play" onClick={e => { e.stopPropagation(); onSelect(idx) }}>
+      <button
+        className="rc-play"
+        aria-label={`${isDone ? 'Play again' : 'Play'}: round ${r.n}`}
+        onClick={e => { e.stopPropagation(); onSelect(idx) }}
+      >
         {isDone ? '↺ Play Again' : '▶ Play'}
       </button>
     </div>
@@ -32,12 +36,14 @@ export default function Home({ onSelect, completed, gameMode, onModeChange, onBa
       <div className="mode-toggle-row">
         <button
           className={`mode-toggle-btn${gameMode === 'quiz' ? ' active' : ''}`}
+          aria-pressed={gameMode === 'quiz'}
           onClick={() => onModeChange('quiz')}
         >
           🔍 Quiz Mode
         </button>
         <button
           className={`mode-toggle-btn${gameMode === 'audience' ? ' active' : ''}`}
+          aria-pressed={gameMode === 'audience'}
           onClick={() => onModeChange('audience')}
         >
           🎭 Audience Mode
