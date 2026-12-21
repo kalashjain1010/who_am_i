@@ -49,11 +49,28 @@ Best played with **3–8 people**, one screen, and at least one person who think
 1. **The host opens the game** and picks a round — nobody else sees the screen
 2. **Reveal clues one at a time** — players shout their guesses after each one
 3. The earlier someone guesses correctly, the more impressive it is
-4. When ready, hit **Reveal Answer** — a photo of the person drops with a big reveal
+4. When ready, hit **🎭 Reveal** — a photo of the person drops with a big reveal
 5. Every clue gets an **explanation** — great for the *"oh wait that's actually genius"* moment
 6. Rounds you've played show a **green ✓** so you never repeat
 
+**Two modes:**
+
+- **🔍 Quiz Mode** — everyone guesses together from the clues.
+- **🎭 Audience Mode** — one contestant looks away; the room sees the answer and photo first, then the host reads the clues aloud.
+
+**Keyboard shortcuts** (handy when hosting from a laptop or projector):
+
+| Key | Clue screen | Answer screen |
+|---|---|---|
+| `→` | Next clue | Next round |
+| `R` | Reveal answer | — |
+| `Esc` | Back to rounds | Back to rounds |
+
 The game gets funnier the more opinionated your friend group is. Trust us.
+
+### 🎯 Bonus game: Pick Me Behaviour
+
+A second game mode from the same show: pick an episode, pick a category, and get a multiple-choice or open question — or a trap category that costs (or wins) you points for daring to click it. 13 episodes, every answer explained.
 
 ---
 
@@ -72,7 +89,7 @@ Here's what a clue set looks like — try guessing before you scroll:
 <details>
 <summary>Answer</summary>
 
-**Salman Khan** — hasn't married in 30 years, his sisters tie him rakhi every year, Arbaaz & Sohail have both divorced, and he's the Samsung Galaxy brand ambassador
+**Salman Khan** — hasn't married in 30 years, his sisters tie him rakhi every year, Arbaaz & Sohail have both divorced, and with no wife there's no guardian for his home, Galaxy Apartments
 
 </details>
 
@@ -87,27 +104,52 @@ Here's what a clue set looks like — try guessing before you scroll:
 | 📸 **Live Wikipedia photo** | Auto-fetched for every answer |
 | 💡 **Clue explanations** | Every hint broken down after the reveal |
 | ✅ **Done tracking** | Completed rounds saved — green ✓ badge on played cards |
-| 🎊 **Confetti** | Because every right answer deserves it |
+| 🎭 **Audience Mode** | Contestant looks away, the room sees the answer first |
+| ⌨️ **Keyboard controls** | `→` / `R` / `Esc` for hands-free hosting |
+| 🎯 **Pick Me Behaviour** | Second game: 13 episodes of category trivia and trap picks |
+| 🎊 **Confetti** | Because every right answer deserves it (skipped if you prefer reduced motion) |
 | 📱 **Responsive** | Works on phone, tablet, laptop, or a projected screen |
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **React 18 + Vite** — fast, no framework overhead
+- **React 18 + Vite 6** — fast, no framework overhead, no runtime dependencies beyond React
 - **Canvas API** — particle background + confetti animations built from scratch
-- **Wikipedia REST API** — live answer photo on every reveal
+- **Wikipedia REST API** — live answer photo on every reveal (falls back to initials if there's no image)
 - **localStorage** — completed rounds persist across sessions
+- **Vercel** — static hosting
 
 ---
 
 ## 🚀 Run Locally
 
+Requires Node.js 18+.
+
 ```bash
 git clone https://github.com/kalashjain1010/who_am_i.git
 cd who_am_i
 npm install
-npm run dev
+npm run dev       # http://localhost:5173
+```
+
+```bash
+npm run build     # production build in dist/
+npm run preview   # serve the production build locally
+```
+
+### Project structure
+
+```
+src/
+  App.jsx               # landing page + hash routing (#whoami, #pickme)
+  WhoAmIApp.jsx         # Who Am I? game state (rounds, mode, progress)
+  data.js               # 50 rounds: clues, explanations, Wikipedia titles
+  PickMeApp.jsx         # Pick Me Behaviour game
+  pickmeData.js         # Pick Me episodes and categories
+  useWikiPhoto.js       # Wikipedia photo lookup with fallback
+docs/                   # original single-file prototype + round source notes
+scripts/get_transcript.py  # helper used to pull episode transcripts from YouTube
 ```
 
 ---
