@@ -42,6 +42,7 @@ export default function Game({ round, revealed, mode, timerSecs, onTimerChange, 
         }
       />
       <main className="stage">
+        <h1 className="sr-only">Who Am I? Round {round.n}</h1>
         <div className="stage__meta">
           <span className={`pill pill--${mode}`}>
             Round {round.n} · {mode === 'audience' ? <><Icon name="eyeOff" size={14} /> Audience</> : 'Quiz'}

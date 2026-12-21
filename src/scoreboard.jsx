@@ -105,22 +105,29 @@ function ScoreboardDrawer() {
     }
   }, [])
 
-  const onKeyDown = (e) => {
-    if (e.key === 'Escape') { e.stopPropagation(); setOpen(false) }
-    if (e.key === 'Tab') {
-      const focusables = panelRef.current.querySelectorAll('button, input')
-      const first = focusables[0], last = focusables[focusables.length - 1]
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+  // Window capture: focus falls to <body> when the focused button unmounts (remove team, quick setup).
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); setOpen(false) }
+      if (e.key === 'Tab') {
+        const focusables = panelRef.current.querySelectorAll('button, input')
+        const first = focusables[0], last = focusables[focusables.length - 1]
+        const active = document.activeElement
+        if (!panelRef.current.contains(active)) { e.preventDefault(); first.focus() }
+        else if (e.shiftKey && active === first) { e.preventDefault(); last.focus() }
+        else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus() }
+      }
     }
-  }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [setOpen])
 
   return (
     <div className="drawer-root">
       <div className="drawer-backdrop" onClick={() => setOpen(false)} />
       <aside
         className="drawer" role="dialog" aria-modal="true" aria-labelledby={titleId}
-        ref={panelRef} tabIndex={-1} onKeyDown={onKeyDown}
+        ref={panelRef} tabIndex={-1}
       >
         <header className="drawer__head">
           <h2 id={titleId} className="h3">Scoreboard</h2>
