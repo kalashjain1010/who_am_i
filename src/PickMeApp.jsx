@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { PICKME_EPISODES } from './pickmeData.js'
-import ParticleBackground from './ParticleBackground.jsx'
 import PickMeHome from './PickMeHome.jsx'
 import PickMeCategories from './PickMeCategories.jsx'
 import PickMeQuestion from './PickMeQuestion.jsx'
@@ -9,8 +8,9 @@ function getHashState() {
   const parts = window.location.hash.slice(1).split('/')
   // #pickme       → episodes
   // #pickme/3     → episode idx 3, categories screen
-  if (parts[1] !== undefined && parts[1] !== '') {
-    return { screen: 'categories', episodeIdx: parseInt(parts[1]) || 0 }
+  const idx = parseInt(parts[1], 10)
+  if (idx >= 0 && idx < PICKME_EPISODES.length) {
+    return { screen: 'categories', episodeIdx: idx }
   }
   return { screen: 'episodes', episodeIdx: 0 }
 }
@@ -31,10 +31,10 @@ export default function PickMeApp({ onBack }) {
     return () => window.removeEventListener('hashchange', handler)
   }, [])
 
+  useEffect(() => { window.scrollTo(0, 0) }, [screen, episodeIdx])
+
   const selectEpisode = (idx) => {
     window.location.hash = `pickme/${idx}`
-    setEpisodeIdx(idx)
-    setScreen('categories')
   }
 
   const selectCategory = (idx) => {
@@ -44,7 +44,6 @@ export default function PickMeApp({ onBack }) {
 
   const backToEpisodes = () => {
     window.location.hash = 'pickme'
-    setScreen('episodes')
   }
 
   const backToCategories = () => {
@@ -56,7 +55,6 @@ export default function PickMeApp({ onBack }) {
 
   return (
     <>
-      <ParticleBackground />
       {screen === 'episodes' && (
         <PickMeHome episodes={PICKME_EPISODES} onSelect={selectEpisode} onBack={onBack} />
       )}
@@ -64,7 +62,7 @@ export default function PickMeApp({ onBack }) {
         <PickMeCategories episode={episode} onSelect={selectCategory} onBack={backToEpisodes} />
       )}
       {screen === 'question' && (
-        <PickMeQuestion category={category} onBack={backToCategories} />
+        <PickMeQuestion key={`${episodeIdx}-${categoryIdx}`} episode={episode} category={category} onBack={backToCategories} />
       )}
     </>
   )

@@ -5,7 +5,7 @@ export const ALL_ROUNDS = [
 
   {n:2,answer:"Kunal Kamra",wikiName:"Kunal Kamra",
    clues:["I grew up in Maharashtra but now I live in the South","Hair loss is the least of my problems","When it comes to cabs, I only take Uber","I have become what I hated","I am every lawyer's dream client"],
-   explains:["He's from Mumbai but now based in Bengaluru","He's bald — but his bigger problems are the multiple contempt of court cases","He confronted Arnab Goswami on an IndiGo flight and was banned from airlines — Uber is safe","He used to mock stand-up comedians, then became one himself","He has so many legal battles that lawyers love him"]},
+   explains:["He's from Mumbai but now lives in Tamil Nadu","He's bald — but his bigger problems are the multiple contempt of court cases","He confronted Arnab Goswami on an IndiGo flight and was banned from airlines — Uber is safe","He used to mock stand-up comedians, then became one himself","He has so many legal battles that lawyers love him"]},
 
   {n:3,answer:"Osama Bin Laden",wikiName:"Osama bin Laden",
    clues:["I love playing hide and seek","I have a high body count","I love living off the grid","My favourite song is \"Wake Me Up When September Ends\"","I have a very explosive career"],
@@ -16,12 +16,12 @@ export const ALL_ROUNDS = [
    explains:["He organised the Mumbai underworld into a structured criminal enterprise (D-Company)","Bollywood stars have been linked to attending weddings in his family","He mentored Chhota Shakeel and others who later became rivals","He was linked to the 2000s cricket match-fixing scandal","Drug and arms trafficking — euphemistically described as import-export"]},
 
   {n:5,answer:"Raj Kundra",wikiName:"Raj Kundra",
-   clues:["I am a champion of female employment","People think I like my money the way I like my coffee, black","My work is very popular in boys hostels","I was a very diligent follower of the mask mandate","My wife once offered UP and Bihar in exchange for a kiss"],
+   clues:["I am a champion of female employment","People think I like my money the way I like my coffee, black","My work is very popular in boys' hostels","I was a very diligent follower of the mask mandate","My wife once offered UP and Bihar in exchange for a kiss"],
    explains:["He ran the HotShots app that allegedly produced adult content involving women","His arrest and adult content business were kept hidden and in the dark","His explicit content was the go-to in college hostels","He wore a mask covering his entire face when arrested in 2021","His wife Shilpa Shetty has a famous filmy dialogue about offering states for a kiss"]},
 
-  {n:6,answer:"Mohammad Ali Jinnah",wikiName:"Muhammad Ali Jinnah",
+  {n:6,answer:"Muhammad Ali Jinnah",wikiName:"Muhammad Ali Jinnah",
    clues:["Everyone calls me a green flag","I was portrayed by a British actor in my biopic","I am the reason you enjoyed the Asia Cup","I want Patiala but not its pack","I always supported minorities"],
-   explains:["Pakistan's national flag is green — and Jinnah is the father of Pakistan","Ben Kingsley (British actor) played Jinnah in the 1998 biopic","Pakistan-India matches in the Asia Cup are the most-watched fixtures","He wanted Punjab (where Patiala is) as part of Pakistan, but not the 'peg' (Patiala peg = large drink)","Jinnah was an early advocate for minority rights in his political career"]},
+   explains:["Pakistan's national flag is green — and Jinnah is the father of Pakistan","Christopher Lee (British actor) played Jinnah in the 1998 biopic 'Jinnah'","Pakistan-India matches in the Asia Cup are the most-watched fixtures","He wanted Punjab (where Patiala is) as part of Pakistan, but not the 'peg' (Patiala peg = large drink)","Jinnah was an early advocate for minority rights in his political career"]},
 
   {n:7,answer:"Milind Soman",wikiName:"Milind Soman",
    clues:["Even at my old age, I am the primary breadwinner for my family","I was India's OG health influencer","On one side is the wife at home, on the other side is the woman outside"],
@@ -53,7 +53,7 @@ export const ALL_ROUNDS = [
 
   {n:14,answer:"Virat Kohli",wikiName:"Virat Kohli",
    clues:["I spend a lot of time around God","I get basic spellings wrong","I have disappointed a city for close to two decades","I am a fitness freak but I love vada pav","I run to London the first chance I get"],
-   explains:["He plays with and worships Sachin Tendulkar — the God of Cricket","His clothing brand is literally spelled 'WROGN' (wrong) — a deliberate basic spelling error","RCB (Royal Challengers Bengaluru) has never won an IPL title in nearly 18 seasons","He's known for his extreme fitness regimen but has publicly confessed his love for vada pav","His wife Anushka Sharma frequently works in London — he flies there constantly"]},
+   explains:["He plays with and worships Sachin Tendulkar — the God of Cricket","His clothing brand is literally spelled 'WROGN' (wrong) — a deliberate basic spelling error","RCB (Royal Challengers Bengaluru) went 17 seasons without an IPL title before finally winning in 2025","He's known for his extreme fitness regimen but has publicly confessed his love for vada pav","His wife Anushka Sharma frequently works in London — he flies there constantly"]},
 
   {n:15,answer:"Sanjay Dutt",wikiName:"Sanjay Dutt",
    clues:["I am not afraid of needles","I hate white shirts with black stripes","I have a lot of respect in Dubai","I think hugging can cure disease","In a way, I am the black sheep of the family"],
@@ -63,7 +63,7 @@ export const ALL_ROUNDS = [
    clues:["I hate vowels","I might lose my own look-alike contest"],
    explains:["His surname is spelled 'Devgn' not 'Devgan' — deliberately dropping the vowel 'a'","There are so many convincing Ajay Devgn lookalikes doing the rounds, he might actually lose"]},
 
-  {n:17,answer:"Ramdev",wikiName:"Baba Ramdev",
+  {n:17,answer:"Ramdev",wikiName:"Ramdev",
    clues:["My face makes people want to swear","Someone else now rules my state","The government gives and the government takes away","When things went wrong, I turned to spirituality","This should be left for the comedians"],
    explains:["His unconventional facial expressions are a massive meme source in India","He's from Haryana/Uttarakhand — BJP lost state elections there despite his proximity to them","The government was his ally but also ordered bans on multiple Patanjali products","His entire empire — Patanjali, yoga retreats — is built on spirituality as the solution","His yoga poses and breathing exercises are comedy gold — comedians have a field day"]},
 
@@ -73,7 +73,7 @@ export const ALL_ROUNDS = [
 
   {n:19,answer:"Kangana Ranaut",wikiName:"Kangana Ranaut",
    clues:["Delhi is the only solution","I hate airport security","I love Thums Up","I believe in karma over dharma","I thought \"Koi Mil Gaya\" but I was wrong"],
-   explains:["She has repeatedly said Delhi needs to rule the whole country and has been pro-centralisation","She physically slapped a CISF officer at Chandigarh airport in 2024","She was the face of the famous Thums Up 'Toofan se daro mat' campaign","She's very publicly spiritual and talks about karma constantly on social media","'Koi Mil Gaya' = 'Someone found me' — she thought she found love/allies but they all turned away"]},
+   explains:["She has repeatedly said Delhi needs to rule the whole country and has been pro-centralisation","A CISF officer slapped her at Chandigarh airport in 2024","She was the face of the famous Thums Up 'Toofan se daro mat' campaign","She's very publicly spiritual and talks about karma constantly on social media","'Koi Mil Gaya' = 'Someone found me' — she thought she found love/allies but they all turned away"]},
 
   {n:20,answer:"Sachin Tendulkar",wikiName:"Sachin Tendulkar",
    clues:["I am a religious figure","It's really hard to say my name just once","People compare me to a Don","I am the one who knocks","I don't respect other people's boundaries"],
@@ -81,9 +81,9 @@ export const ALL_ROUNDS = [
 
   {n:21,answer:"Salman Khan",wikiName:"Salman Khan",
    clues:["I have stopped trying","I am very busy on Raksha Bandhan","I wish my brothers would do something except divorce","There is no guardian for my Galaxy"],
-   explains:["He has been 'about to get married' for three decades — he's clearly stopped trying","His sisters tying him rakhi is an annual media event covered by every news channel","Arbaaz Khan and Sohail Khan have both been through divorces — only he hasn't married","He's the brand ambassador for Samsung Galaxy — no wife = no guardian for his Galaxy"]},
+   explains:["He has been 'about to get married' for three decades — he's clearly stopped trying","His sisters tying him rakhi is an annual media event covered by every news channel","Arbaaz Khan and Sohail Khan have both been through divorces — only he hasn't married","He lives in Galaxy Apartments in Bandra — no wife = no guardian for his Galaxy (a Guardians of the Galaxy pun)"]},
 
-  {n:22,answer:"Agastya Nanda",wikiName:"Agastya Nanda (actor)",
+  {n:22,answer:"Agastya Nanda",wikiName:"Agastya Nanda",
    clues:["I am the only nepo kid with a spine","People distrust me because my mother was born abroad","Even I did not know I had a huge fan base in South Bombay","I have an Empire State of Mind","My mother famously covered an off-season wedding"],
    explains:["He's widely considered the only recent nepo kid debut that didn't get major public backlash","His mother Shweta Bachchan lived in New York for years — people question his Indian-ness","His fanbase in elite South Bombay circles surprised even him when he debuted","Empire State = New York — his mother lived there; also a Jay-Z classic","Shweta Bachchan covered Isha Ambani's wedding extensively for a magazine"]},
 
@@ -125,7 +125,7 @@ export const ALL_ROUNDS = [
 
   {n:32,answer:"Rekha",wikiName:"Rekha (actress)",
    clues:["My biopic will be called \"The Vampire Diaries\"","She doesn't appreciate what she's got","I talk to the paparazzi with respect","He is so respectful to computers","My namesake is ruining Delhi"],
-   explains:["She has looked the same for 40+ years — she clearly doesn't age, i.e., she's a vampire","Jaya Bachchan publicly didn't appreciate the alleged Amitabh-Rekha relationship","She is famously gracious and respectful to journalists and photographers at every event","Rekha reportedly calls computers 'sir' — the 'Ctrl+Sir' meme comes from her reverence for technology","Rekha Gupta is the BJP Chief Minister of Delhi, widely criticised for governance issues"]},
+   explains:["She has looked the same for 40+ years — she clearly doesn't age, i.e., she's a vampire","Jaya Bachchan publicly didn't appreciate the alleged Amitabh-Rekha relationship","She is famously gracious and respectful to journalists and photographers at every event","Amitabh Bachchan's famous 'Computer ji, lock kiya jaye' on KBC — he addresses the computer with full respect","Rekha Gupta is the BJP Chief Minister of Delhi, widely criticised for governance issues"]},
 
   {n:33,answer:"Sunny Deol",wikiName:"Sunny Deol",
    clues:["May Pakistan's mother rest in peace","I am the face of noise pollution","Calendars make me furious","In another life I would have become a plumber","I am very heavy-handed"],
@@ -136,8 +136,8 @@ export const ALL_ROUNDS = [
    explains:["He literally invaded Ukraine, crossing international borders — very bad at setting boundaries","'Putin' sounds like 'put in' — as in put something in the earth — 'that's what she said'","He is the textbook definition of a strongman authoritarian leader","He started a full-scale war against Ukraine, whose president Zelensky was a comedian","He's famously bald (ganjoo) — Patel is just a wildcard Indian surname thrown in for comedy"]},
 
   {n:35,answer:"The Rock",wikiName:"Dwayne Johnson",
-   clues:["Kala Patthar (Black Rock)","I hate Diesel","I am in front of a hard place","My greatest rival is paper","Sakhht launda (tough guy)"],
-   explains:["Kala = black, Patthar = stone/rock — Black Rock = The Rock. Simple Hindi translation","Vin Diesel is his Fast & Furious co-star with whom he had a very famous, very public feud","'Between a rock and a hard place' — he is The Rock, so he's always in front of the hard place","Rock, Paper, Scissors — paper beats rock; his only natural enemy","Sakhht launda = tough/hard guy = literally The Rock's entire brand and personality"]},
+   clues:["Kala Patthar (Black Rock)","I hate Diesel","I am in front of a hard place","My greatest rival is paper","Sakht launda (tough guy)"],
+   explains:["Kala = black, Patthar = stone/rock — Black Rock = The Rock. Simple Hindi translation","Vin Diesel is his Fast & Furious co-star with whom he had a very famous, very public feud","'Between a rock and a hard place' — he is The Rock, so he's always in front of the hard place","Rock, Paper, Scissors — paper beats rock; his only natural enemy","Sakht launda = tough/hard guy = literally The Rock's entire brand and personality"]},
 
   {n:36,answer:"Ratan Tata",wikiName:"Ratan Tata",
    clues:["Bye bye","I am a minority with a majority stake","Being my employee is every comedian's punchline","Drink kaaram, drink juice — got no fun","Cyrus made me a scapegoat"],
@@ -159,7 +159,7 @@ export const ALL_ROUNDS = [
 export const MY_ROUNDS = [
   {n:40,answer:"Narendra Modi",wikiName:"Narendra Modi",mine:true,
    clues:["I am the world's most forwarded piece of content","I once turned standing in a queue into a national identity","My threads are more personal than most people's therapy journals","I give the world's most listened-to monologue — monthly, uninterrupted, since 2014","I measure warmth in geopolitical units"],
-   explains:["The WhatsApp uncle phenomenon — forwarding Modi-related content — is a legitimate cultural data point","His 2016 demonetisation announcement made queuing outside banks a defining national image for months","He wore a suit with his own name embroidered across every thread — personal branding taken to a literal extreme","Mann ki Baat is his monthly radio address — no questions, no callers, no skip button, mandatory national emotion","His bear-hugs with Obama, Modi, Trump, Biden — each one got a diplomatic valuation from both sides"]},
+   explains:["The WhatsApp uncle phenomenon — forwarding Modi-related content — is a legitimate cultural data point","His 2016 demonetisation announcement made queuing outside banks a defining national image for months","He wore a suit with his own name embroidered across every thread — personal branding taken to a literal extreme","Mann ki Baat is his monthly radio address — no questions, no callers, no skip button, mandatory national emotion","His bear-hugs with Obama, Trump, Biden and Putin — each one got a diplomatic valuation from both sides"]},
 
   {n:41,answer:"Arnab Goswami",wikiName:"Arnab Goswami",mine:true,
    clues:["I turned asking questions into a full-contact sport","My guests are technically present","I built a second house after being evicted from the first — louder, more profitable, less furniture","I have personally broken more news than any anchor in history — I write it myself","My show has exactly one participant and the others are decorative"],
@@ -169,7 +169,7 @@ export const MY_ROUNDS = [
    clues:["My arms have not touched my sides since approximately 1995","I lost an entire decade and found it again inside a parka with a gun","My sea-facing property has been in a legal dispute longer than some countries have existed","Romance itself owes me royalties at this point","I am the most bootlegged face in the subcontinent's recorded history"],
    explains:["His iconic open-arms pose is so permanent it looks like his default anatomical position","His 2010s were a notable box office slump — Pathaan (2023) in a big parka action film marked his comeback","Mannat has been in ongoing BMC legal disputes about construction and permissions for over a decade","He has appeared in 80+ films — all essentially about love — romance has been his full-time career","Pirated DVDs across South Asia have his face on them more than any other actor — genuine record territory"]},
 
-  {n:43,answer:"Ranveer Singh",wikiName:"Ranveer Singh (actor)",mine:true,
+  {n:43,answer:"Ranveer Singh",wikiName:"Ranveer Singh",mine:true,
    clues:["I dressed for my own wedding and the guests still filed complaints with each other","I have been described as both a hate crime and a masterpiece — sometimes the same outfit, same day","My stylist has a clause in their contract that I am not aware of","I look like a dare that got out of hand twenty years ago and never resolved","The less context you have, the worse my outfits appear — and I have no context to offer"],
    explains:["His Anand Karaj wedding outfits were so elaborate that guests spent more time photographing his clothes than anything else","Fashion journalists have genuinely used both terms in the same paragraph covering his red carpet appearances","Stylists who dress him reportedly include liability clauses — he has confirmed he overrules most suggestions","His aesthetic looks like a theatre school dare that became a permanent lifestyle commitment","His outfits make more sense if you know the reference — he rarely explains and the reference is usually unclear"]},
 
@@ -178,8 +178,8 @@ export const MY_ROUNDS = [
    explains:["The show's ensemble — Sunil Grover, Chandan Prabhakar, Kiku Sharda — is consistently the actual comedy","He drunk-tweeted Narendra Modi at 3am from Canada complaining about BMC roads — it made front-page news","When Sunil Grover quit after a mid-flight altercation, TRP crashed and India processed it as a national event","He has had four near-career endings and returned each time with the same audience — a Bollywood saga","He legendarily cracks up at his own punchlines before delivering them — the timing is entirely his own"]},
 
   {n:45,answer:"Neeraj Chopra",wikiName:"Neeraj Chopra",mine:true,
-   clues:["I do something most Indians first Googled while watching me do it","My peak performance takes 90 seconds — my fame has been running for five years uninterrupted","I travel internationally with a sharp metal object and have never once been questioned","I gave India a colour in athletics it had been waiting thirteen years to see again","My right arm is probably insured for more than your apartment"],
-   explains:["Before Tokyo 2020, most Indian households had never watched or searched for javelin throwing in their lives","A competitive throw lasts under two minutes; his fame since the gold medal has lasted years and keeps growing","Javelins are transported in sealed equipment cases — customs officials across the world know exactly who he is","India's last individual athletics Olympic gold was Abhinav Bindra in 2008 — Neeraj ended that thirteen-year wait","His right arm — his throwing arm — is his entire career; its market valuation would be significant"]},
+   clues:["I do something most Indians first Googled while watching me do it","My peak performance takes 90 seconds — my fame has been running for five years uninterrupted","I travel internationally with a sharp metal object and have never once been questioned","I gave India a colour it had been waiting thirteen years to see again","My right arm is probably insured for more than your apartment"],
+   explains:["Before Tokyo 2020, most Indian households had never watched or searched for javelin throwing in their lives","A competitive throw lasts under two minutes; his fame since the gold medal has lasted years and keeps growing","Javelins are transported in sealed equipment cases — customs officials across the world know exactly who he is","India's previous individual Olympic gold was Abhinav Bindra's in shooting (2008) — Neeraj ended that thirteen-year wait with India's first-ever athletics gold","His right arm — his throwing arm — is his entire career; its market valuation would be significant"]},
 
   {n:46,answer:"Hardik Pandya",wikiName:"Hardik Pandya",mine:true,
    clues:["I treat one version of my sport the way most people treat flossing — optional, aspirational, irregular","I carry more metal on my body at any given moment than the average car workshop","My personal storylines have consistently outperformed my professional ones in column inches","I was simultaneously dropped by two separate organisations in the same calendar year — both had to explain themselves","I am more famous for what happens between matches than during them"],

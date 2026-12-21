@@ -1,126 +1,114 @@
-import { useState, useCallback } from 'react'
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { ALL_ROUNDS, MY_ROUNDS } from './data.js'
-const ROUNDS = [...ALL_ROUNDS, ...MY_ROUNDS]
-import ParticleBackground from './ParticleBackground.jsx'
+import { useLocalStorage } from './useLocalStorage.js'
 import Confetti from './Confetti.jsx'
 import Home from './Home.jsx'
 import Game from './Game.jsx'
 import Answer from './Answer.jsx'
 import PhotoReveal from './PhotoReveal.jsx'
 
-const LS_KEY = 'wai_completed'
+const ROUNDS = [...ALL_ROUNDS, ...MY_ROUNDS]
 
-function loadCompleted() {
-  try { return new Set(JSON.parse(localStorage.getItem(LS_KEY) || '[]')) }
-  catch { return new Set() }
+function roundFromHash() {
+  const m = window.location.hash.match(/^#whoami\/(\d+)/)
+  const n = m ? Number(m[1]) : NaN
+  return n >= 1 && n <= ROUNDS.length ? n - 1 : null
 }
 
+const startPhase = (idx, mode) => (idx == null ? null : mode === 'audience' ? 'photo' : 'game')
+
 export default function WhoAmIApp({ onBack }) {
-  const [screen, setScreen] = useState('home')   // 'home' | 'photo' | 'game' | 'answer'
-  const [roundIdx, setRoundIdx] = useState(0)
+  const [mode, setMode] = useLocalStorage('wai_mode', 'quiz')
+  const [timerSecs, setTimerSecs] = useLocalStorage('wai_timer', 0)
+  const [completedList, setCompletedList] = useLocalStorage('wai_completed', [])
+  const completed = useMemo(() => new Set(completedList), [completedList])
+
+  const [roundIdx, setRoundIdx] = useState(roundFromHash)
+  const [phase, setPhase] = useState(() => startPhase(roundFromHash(), mode))
   const [revealed, setRevealed] = useState(1)
   const [confetti, setConfetti] = useState(false)
-  const [flashOp, setFlashOp] = useState(0)
-  const [completed, setCompleted] = useState(loadCompleted)
-  const [gameMode, setGameMode] = useState('quiz')  // 'quiz' | 'audience'
 
-  const flash = useCallback(() => {
-    setFlashOp(0.5)
-    setTimeout(() => setFlashOp(0), 120)
+  const modeRef = useRef(mode)
+  modeRef.current = mode
+
+  useEffect(() => {
+    const sync = () => {
+      const idx = roundFromHash()
+      setRoundIdx(idx)
+      setPhase(startPhase(idx, modeRef.current))
+      setRevealed(1)
+      setConfetti(false)
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
   }, [])
 
-  const markDone = useCallback((idx) => {
-    setCompleted(prev => {
-      const next = new Set(prev)
-      next.add(idx)
-      localStorage.setItem(LS_KEY, JSON.stringify([...next]))
-      return next
-    })
-  }, [])
+  const openRound = useCallback((idx) => { window.location.hash = `whoami/${idx + 1}` }, [])
+  const goList = useCallback(() => { window.location.hash = 'whoami' }, [])
 
-  const handleCardClick = useCallback((idx) => {
-    setRoundIdx(idx)
-    setRevealed(1)
-    setConfetti(false)
-    // Audience mode: show photo first. Quiz mode: straight to clues.
-    setScreen(gameMode === 'audience' ? 'photo' : 'game')
-  }, [gameMode])
+  const randomRound = useCallback(() => {
+    const all = ROUNDS.map((_, i) => i)
+    const unplayed = all.filter(i => !completed.has(i))
+    const pool = unplayed.length ? unplayed : all
+    openRound(pool[Math.floor(Math.random() * pool.length)])
+  }, [completed, openRound])
 
-  const startClues = useCallback(() => {
-    setScreen('game')
-  }, [])
-
-  const nextClue = useCallback(() => {
-    setRevealed(r => r + 1)
-  }, [])
-
-  const revealAnswer = useCallback((idx) => {
-    flash()
-    markDone(idx)
+  const reveal = useCallback(() => {
+    setCompletedList(list => (list.includes(roundIdx) ? list : [...list, roundIdx]))
     setConfetti(true)
-    setScreen('answer')
-  }, [flash, markDone])
+    setPhase('answer')
+    window.scrollTo(0, 0)
+  }, [roundIdx, setCompletedList])
 
   const nextRound = useCallback(() => {
-    setConfetti(false)
-    const next = roundIdx + 1
-    if (next < ROUNDS.length) {
-      setRoundIdx(next)
-      setRevealed(1)
-      setScreen(gameMode === 'audience' ? 'photo' : 'game')
-    } else {
-      setScreen('home')
-    }
-  }, [roundIdx, gameMode])
+    if (roundIdx + 1 < ROUNDS.length) openRound(roundIdx + 1)
+    else goList()
+  }, [roundIdx, openRound, goList])
 
-  const goHome = useCallback(() => {
-    setConfetti(false)
-    setScreen('home')
-  }, [])
+  if (roundIdx == null) {
+    return (
+      <Home
+        rounds={ROUNDS}
+        showRoundsCount={ALL_ROUNDS.length}
+        completed={completed}
+        mode={mode}
+        onModeChange={setMode}
+        onSelect={openRound}
+        onRandom={randomRound}
+        onResetProgress={() => setCompletedList([])}
+        onBack={onBack}
+      />
+    )
+  }
 
   const round = ROUNDS[roundIdx]
-
   return (
     <>
-      <ParticleBackground />
       <Confetti active={confetti} />
-      <div className="flash" style={{ opacity: flashOp }} />
-
-      {screen === 'home' && (
-        <Home
-          onSelect={handleCardClick}
-          completed={completed}
-          gameMode={gameMode}
-          onModeChange={setGameMode}
-          onBack={onBack}
+      {phase === 'photo' && (
+        <PhotoReveal round={round} onStart={() => setPhase('game')} onBack={goList} />
+      )}
+      {phase === 'game' && (
+        <Game
+          round={round}
+          revealed={revealed}
+          mode={mode}
+          timerSecs={timerSecs}
+          onTimerChange={setTimerSecs}
+          onNext={() => setRevealed(r => Math.min(r + 1, round.clues.length))}
+          onReveal={reveal}
+          onBack={goList}
         />
       )}
-
-      {(screen === 'photo' || screen === 'game' || screen === 'answer') && (
-        <div className="overlay" style={{ position: 'fixed', zIndex: 10 }}>
-          {screen === 'photo' && (
-            <PhotoReveal round={round} onStart={startClues} onBack={goHome} />
-          )}
-          {screen === 'game' && (
-            <Game
-              round={round}
-              revealed={revealed}
-              gameMode={gameMode}
-              onNext={nextClue}
-              onReveal={() => revealAnswer(roundIdx)}
-              onBack={goHome}
-            />
-          )}
-          {screen === 'answer' && (
-            <Answer
-              round={round}
-              revealed={revealed}
-              onNext={nextRound}
-              onHome={goHome}
-              isLast={roundIdx + 1 >= ROUNDS.length}
-            />
-          )}
-        </div>
+      {phase === 'answer' && (
+        <Answer
+          round={round}
+          revealed={revealed}
+          onNext={nextRound}
+          onHome={goList}
+          isLast={roundIdx + 1 >= ROUNDS.length}
+        />
       )}
     </>
   )
