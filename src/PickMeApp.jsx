@@ -9,8 +9,9 @@ function getHashState() {
   const parts = window.location.hash.slice(1).split('/')
   // #pickme       → episodes
   // #pickme/3     → episode idx 3, categories screen
-  if (parts[1] !== undefined && parts[1] !== '') {
-    return { screen: 'categories', episodeIdx: parseInt(parts[1]) || 0 }
+  const idx = parseInt(parts[1], 10)
+  if (idx >= 0 && idx < PICKME_EPISODES.length) {
+    return { screen: 'categories', episodeIdx: idx }
   }
   return { screen: 'episodes', episodeIdx: 0 }
 }

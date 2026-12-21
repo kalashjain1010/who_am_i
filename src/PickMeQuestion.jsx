@@ -1,11 +1,18 @@
 import { useState } from 'react'
 
+const TRAP_OUTCOMES = {
+  win: { icon: '🎉', msg: 'Smart pick. You win this one just for being bold enough to click it.' },
+  lose: { icon: '💀', msg: 'You fell for it. This category exists purely to punish the curious.' },
+  neutral: { icon: '🃏', msg: 'Plot twist — there was never a real question here.' },
+}
+
 export default function PickMeQuestion({ category, onBack }) {
   const [selected, setSelected] = useState(null)   // index of chosen option
   const [revealed, setRevealed] = useState(false)
 
   const hasOptions = category.options?.length > 0
   const isTrap = category.isTrap
+  const correctIdx = hasOptions ? category.options.indexOf(category.answer) : -1
 
   const handleOption = (idx) => {
     if (revealed) return
@@ -13,8 +20,7 @@ export default function PickMeQuestion({ category, onBack }) {
     setRevealed(true)
   }
 
-  const isCorrect = hasOptions && selected !== null &&
-    category.options[selected] === category.answer
+  const isCorrect = correctIdx !== -1 && selected === correctIdx
 
   return (
     <div className="pm-q-page">
@@ -26,15 +32,14 @@ export default function PickMeQuestion({ category, onBack }) {
 
       {/* Trap category */}
       {isTrap && (() => {
-        const isWin = category.answer.toLowerCase().includes('bonus') || category.answer.startsWith('+')
+        const outcome = /^minus/i.test(category.answer) ? 'lose'
+          : category.answer.startsWith('+') ? 'win'
+          : 'neutral'
+        const { icon, msg } = TRAP_OUTCOMES[outcome]
         return (
           <div className="pm-trap-screen">
-            <div className="pm-trap-icon">{isWin ? '🎉' : '💀'}</div>
-            <div className={`pm-trap-msg ${isWin ? 'pm-trap-win' : 'pm-trap-lose'}`}>
-              {isWin
-                ? 'Smart pick. You win this one just for being bold enough to click it.'
-                : 'You fell for it. This category exists purely to punish the curious.'}
-            </div>
+            <div className="pm-trap-icon">{icon}</div>
+            <div className={`pm-trap-msg pm-trap-${outcome}`}>{msg}</div>
             <div className="pm-trap-explain">{category.explanation}</div>
           </div>
         )
@@ -51,7 +56,7 @@ export default function PickMeQuestion({ category, onBack }) {
               {category.options.map((opt, i) => {
                 let cls = 'pm-option'
                 if (revealed) {
-                  if (opt === category.answer) cls += ' pm-opt-correct'
+                  if (i === correctIdx) cls += ' pm-opt-correct'
                   else if (i === selected) cls += ' pm-opt-wrong'
                 }
                 if (!revealed) cls += ' pm-opt-active'
@@ -59,8 +64,8 @@ export default function PickMeQuestion({ category, onBack }) {
                   <button key={i} className={cls} onClick={() => handleOption(i)} disabled={revealed}>
                     <span className="pm-opt-letter">{String.fromCharCode(65 + i)}</span>
                     {opt}
-                    {revealed && opt === category.answer && <span className="pm-opt-tick">✓</span>}
-                    {revealed && i === selected && opt !== category.answer && <span className="pm-opt-cross">✗</span>}
+                    {revealed && i === correctIdx && <span className="pm-opt-tick">✓</span>}
+                    {revealed && i === selected && i !== correctIdx && <span className="pm-opt-cross">✗</span>}
                   </button>
                 )
               })}
@@ -77,10 +82,13 @@ export default function PickMeQuestion({ category, onBack }) {
           {/* Answer + explanation */}
           {revealed && (
             <div className="pm-answer-block">
-              {hasOptions && (
+              {hasOptions && correctIdx !== -1 && (
                 <div className={`pm-result-label ${isCorrect ? 'pm-correct' : 'pm-wrong'}`}>
                   {isCorrect ? '✓ Correct!' : '✗ Wrong'}
                 </div>
+              )}
+              {hasOptions && correctIdx === -1 && (
+                <div className="pm-result-label">🤷 Trick question — the answer isn't on the list</div>
               )}
               <div className="pm-answer-text">
                 <span className="pm-answer-label">Answer: </span>
