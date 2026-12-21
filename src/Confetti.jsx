@@ -1,70 +1,62 @@
 import { useEffect, useRef } from 'react'
 
-const COLORS = ['#8b5cf6','#f59e0b','#22d3ee','#10b981','#ef4444','#f97316','#ec4899']
+const COLORS = ['#ffc93c', '#ff6b57', '#5ab8ff', '#43d9a3', '#f6f2e9']
 
 export default function Confetti({ active }) {
   const canvasRef = useRef(null)
-  const animIdRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
-
-    // When deactivated, cancel animation and wipe the canvas immediately
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (!active || reduceMotion) {
-      if (animIdRef.current) cancelAnimationFrame(animIdRef.current)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       return
     }
 
-    canvas.width = window.innerWidth
-    canvas.height = window.innerHeight
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const W = window.innerWidth, H = window.innerHeight
+    canvas.width = W * dpr
+    canvas.height = H * dpr
+    ctx.scale(dpr, dpr)
 
-    const pieces = Array.from({ length: 220 }, () => ({
-      x: Math.random() * canvas.width,
-      y: -20 - Math.random() * 150,
-      w: 5 + Math.random() * 8,
-      h: 7 + Math.random() * 10,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      rot: Math.random() * 360,
-      rs: (Math.random() - 0.5) * 9,
-      dy: 2.5 + Math.random() * 4,
-      dx: (Math.random() - 0.5) * 2,
-      a: 1,
-    }))
+    // Two bursts from the bottom corners, like stage cannons.
+    const pieces = Array.from({ length: 110 }, (_, i) => {
+      const left = i % 2 === 0
+      const angle = (left ? -60 : -120) * Math.PI / 180 + (Math.random() - 0.5) * 0.7
+      const speed = 11 + Math.random() * 7
+      return {
+        x: left ? 0 : W, y: H,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        w: 6 + Math.random() * 6, h: 9 + Math.random() * 8,
+        color: COLORS[i % COLORS.length],
+        rot: Math.random() * 360, vr: (Math.random() - 0.5) * 14,
+      }
+    })
 
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      let alive = 0
-      pieces.forEach(p => {
-        p.y += p.dy; p.x += p.dx; p.rot += p.rs
-        if (p.y > canvas.height) p.a -= 0.04
-        if (p.a > 0) {
-          alive++
-          ctx.save()
-          ctx.globalAlpha = p.a
-          ctx.translate(p.x + p.w / 2, p.y + p.h / 2)
-          ctx.rotate(p.rot * Math.PI / 180)
-          ctx.fillStyle = p.color
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h)
-          ctx.restore()
-        }
-      })
-      if (alive > 0) animIdRef.current = requestAnimationFrame(animate)
-      else ctx.clearRect(0, 0, canvas.width, canvas.height)
+    let animId
+    const start = performance.now()
+    function frame(now) {
+      const t = now - start
+      ctx.clearRect(0, 0, W, H)
+      const alpha = Math.max(0, 1 - Math.max(0, t - 1400) / 600)
+      for (const p of pieces) {
+        p.vy += 0.32; p.vx *= 0.99
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr
+        ctx.save()
+        ctx.globalAlpha = alpha
+        ctx.translate(p.x, p.y)
+        ctx.rotate(p.rot * Math.PI / 180)
+        ctx.fillStyle = p.color
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h)
+        ctx.restore()
+      }
+      if (alpha > 0) animId = requestAnimationFrame(frame)
+      else ctx.clearRect(0, 0, W, H)
     }
-    animate()
-
-    return () => {
-      if (animIdRef.current) cancelAnimationFrame(animIdRef.current)
-    }
+    animId = requestAnimationFrame(frame)
+    return () => cancelAnimationFrame(animId)
   }, [active])
 
-  return (
-    <canvas
-      ref={canvasRef}
-      style={{ position: 'fixed', inset: 0, width: '100%', height: '100%', zIndex: 200, pointerEvents: 'none' }}
-    />
-  )
+  return <canvas ref={canvasRef} className="confetti" aria-hidden="true" />
 }

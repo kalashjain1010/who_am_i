@@ -1,6 +1,6 @@
 export const PICKME_EPISODES = [
   {
-    id: 1, label: "Episode 1", panelists: "Hoezay · K Sebastian · Abhish Mathew",
+    id: 1, label: "Episode 1", panelists: "Hoezay · K Sebastian · Abish Mathew",
     categories: [
       { name: "How Can She Slap?", question: "Nothing matches the prolific slap-taking ability of ex-Delhi CM Arvind Kejriwal. Which of the following did NOT happen?", options: ["Slapped in 2014", "Slapped in 2016", "Slapped in 2019", "Slapped with corruption charges and ED"], answer: "Slapped in 2016", explanation: "In 2016 only ink was thrown at him — not a physical slap. The 2014 and 2019 incidents were actual slaps." },
       { name: "AIB", question: "Which of the following AIB members is the funniest?", options: ["Tanmay Bhat", "Gursimran Khamba", "Rohan Joshi", "Ashish Shakya"], answer: "Tanmay Bhat", explanation: "Khamba declared Tanmay the funniest — also funny because Khamba himself is one of the options." },

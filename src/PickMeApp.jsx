@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { PICKME_EPISODES } from './pickmeData.js'
-import ParticleBackground from './ParticleBackground.jsx'
 import PickMeHome from './PickMeHome.jsx'
 import PickMeCategories from './PickMeCategories.jsx'
 import PickMeQuestion from './PickMeQuestion.jsx'
@@ -32,10 +31,10 @@ export default function PickMeApp({ onBack }) {
     return () => window.removeEventListener('hashchange', handler)
   }, [])
 
+  useEffect(() => { window.scrollTo(0, 0) }, [screen, episodeIdx])
+
   const selectEpisode = (idx) => {
     window.location.hash = `pickme/${idx}`
-    setEpisodeIdx(idx)
-    setScreen('categories')
   }
 
   const selectCategory = (idx) => {
@@ -45,7 +44,6 @@ export default function PickMeApp({ onBack }) {
 
   const backToEpisodes = () => {
     window.location.hash = 'pickme'
-    setScreen('episodes')
   }
 
   const backToCategories = () => {
@@ -57,7 +55,6 @@ export default function PickMeApp({ onBack }) {
 
   return (
     <>
-      <ParticleBackground />
       {screen === 'episodes' && (
         <PickMeHome episodes={PICKME_EPISODES} onSelect={selectEpisode} onBack={onBack} />
       )}
@@ -65,7 +62,7 @@ export default function PickMeApp({ onBack }) {
         <PickMeCategories episode={episode} onSelect={selectCategory} onBack={backToEpisodes} />
       )}
       {screen === 'question' && (
-        <PickMeQuestion category={category} onBack={backToCategories} />
+        <PickMeQuestion key={`${episodeIdx}-${categoryIdx}`} episode={episode} category={category} onBack={backToCategories} />
       )}
     </>
   )
